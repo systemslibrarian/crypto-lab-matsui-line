@@ -1,0 +1,10 @@
+[
+  {
+    "label": "AES comparison construction",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining AES standard for the separate AES comparison."
+  }
+]
