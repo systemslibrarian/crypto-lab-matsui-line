@@ -10,6 +10,8 @@ This demo implements the attack against the same toy 4-round SPN that [crypto-la
 
 The security model on display is deliberately generous to the attacker in one way and strict in another: they see plaintext/ciphertext pairs they did not choose (weaker access than differential cryptanalysis needs), and they never touch the key — the demo checks their answer against the real key only after the attack has finished.
 
+In the **Challenge**, students write Matsui's Algorithm 2 themselves in Python: their program takes as many known pairs as it chooses, ranks the 16 guesses for one nibble of the final subkey, and they compare the measured success rate with Matsui's formula, on three rounds and on the full four-round cipher.
+
 ## Exhibits
 
 The page opens on the attack itself. Everything below it exists to explain the thing you just watched happen.
@@ -24,6 +26,52 @@ The page opens on the attack itself. Everything below it exists to explain the t
 8. **The pair-mate attack** — differential versus linear across seven properties, with the honest note about how far each reaches on a block this small.
 9. **Weld the two attacks together** — a fixed differential–linear composition on the 3-round Heys-S-box form of the shared toy cipher. Chosen pairs with difference `0x0B` drive round 1, a biased parity reads round 2, and the join is the explicit state entering round 2. The aligned construction's output mask spans both nibbles, so it peels and ranks all 256 final-whitening-byte hypotheses by absolute bias. Its p-weighted Biham–Dunkelman–Keller heuristic is 9/64, its signed DDT-row estimate is 9/32, and the full-codebook measurement is 1/4 or 5/16 depending on the key; the page computes the current key's value rather than asserting one universal result. The control's p-weighted heuristic is 1/16, but paths evaluated against the attack's one fixed right-hand side contribute with opposite signs: the corrected path sum and full-codebook bias are both zero. A partial-budget run can still deviate through finite-sample noise. Because that control mask observes only the high nibble, it honestly ranks 16 high-nibble hypotheses rather than pretending to recover a byte. Fresh held-out pairs independently check the aligned winner. A deterministic 512-key measurement puts the true byte in the top equivalence class for 31.3%, 66.8%, 90.2%, 99.8% and 100% of keys at 16, 32, 64, 96 and 128 pairs; ties count only as partial recovery. The stride disperses this reproducible bounded sample across the key space but is not a random population estimate. The exhibit makes no claim that its selected masks are optimal for four rounds or that it attacks the full toy cipher.
 10. **Limits** — what is real here and what this does not prove.
+11. **Challenge** — write the attack yourself in Python and measure how often it finds the key nibble. See below.
+
+## Challenge: Write Matsui's Attack in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-matsui-line/#challenge) lets
+students write and run Python in the page. It has two exercises at advanced level.
+
+| Exercise | What the program receives | What it must return |
+| --- | --- | --- |
+| Three rounds | up to 256 known plaintext/ciphertext pairs of the three-round cipher, the S-box and the wiring | all 16 values of the high nibble of the final subkey K4, the most likely first |
+| Four rounds | the same for the full four-round cipher | all 16 values of the high nibble of the final subkey K5, the most likely first |
+
+`def recover(oracle) -> list[int]:` calls `oracle.known_pairs(count)` as often as it likes, up to
+256 pairs per game, which is every plaintext of this 8-bit cipher. No plaintext comes twice.
+`oracle.info()` gives the S-box, the wiring, the number of rounds and the budget. Every game makes
+new subkeys. **A game is won when the first value of the ranking is the high nibble of the
+final subkey.** The result also reports where the real nibble stood and how many pairs the
+program used. A program that only guesses wins 1 game in 16. An exception, a wrong request, more
+than 256 pairs, a wrong return type or a timeout stops the run as an error and is never counted
+as a win.
+
+In the game the subkeys K1, K2, … are independent random bytes, not the 16-bit key schedule of the
+exhibits: a program could simply try all 65,536 master keys. They are numbered from 1, as in
+exhibit 3. The cipher itself is the lab's own
+`encrypt` in `src/crypto/spn.ts`, and the rules of the game are in
+`src/challenge/linear-key-ranking.ts`.
+
+Predicted results, all counted exactly over every class of subkeys with all 256 pairs:
+
+- Three rounds, relation P3 ⊕ P0 = U7 ⊕ U6 (bias 1/8): the worked solution wins every game. The
+  count of the real guess is always 32 away from 128, and no wrong guess gets that far.
+- The control, the same program with the zero-bias relation P0 = U4 (the “Bad relation”
+  button, and the no-trail pair of exhibit 6), loses every
+  game: the count of the real guess is exactly 128 for every key.
+- Four rounds, relation P7 ⊕ P3 = U6 (trail bias −9/256): the same counting wins 34.5% of games
+  (5,792,020 of 16,777,216 key classes). Matsui's formula Φ(2|ε|√N) gives 87% for one counter.
+- With fewer pairs the three-round attack wins much less often than the formula says: about 4
+  games in 10 with 64 pairs (20,000 simulated games), where the formula gives 98%.
+
+The page counts wins over 10 to 100 fresh games and shows the success rate with a 95% interval.
+The result is about this lab's toy cipher. On an 8-bit block other methods can also find the key
+nibble, and the game does not forbid them.
+
+**Python kit.** The panel links to `matsui-line-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -82,7 +130,7 @@ npm run dev
 
 ## Build & Verify
 
-**134 unit tests** (Vitest, colocated in `src/`), including these known-answer tests:
+**148 unit tests** (Vitest, colocated in `src/`), 14 of them for the Challenge, including these known-answer tests:
 
 | KAT | Source | File |
 | --- | --- | --- |
@@ -95,13 +143,16 @@ npm run dev
 | Two-mask joint outcomes and a no-trail pair with 128/256 matches across 256 sampled toy keys | Beyne and Rijmen, *Linear Cryptanalysis* (2025), chapters 6 and 8 | `src/crypto/advanced.test.ts` |
 | Finite-population variance from independently enumerated hypergeometric subsets, distinct sampling, Wilson interval endpoints | Beyne and Rijmen, *Linear Cryptanalysis* (2025), ch. 4 | `src/crypto/attack.test.ts` |
 | 96 cross-implementation cipher vectors reproducing crypto-lab-biham-lens's ciphertexts | generated from that repo's own implementation | `src/crypto/spn.test.ts` |
+| Challenge: cipher vectors, counts and rankings for fixed subkeys, and the exhaustive success counts of the worked programs | a separate Python script and a separate C program written from the cipher's description (`python/fixtures/linear-key-ranking.json`) | `src/challenge/linear-key-ranking.test.ts` |
 | Differential prefix DDT, signed fixed-RHS path sum, key-dependent full-codebook biases, 256-byte/16-nibble candidate boundaries, holdout vector and deterministic success curves | Langford and Hellman, CRYPTO '94; Biham, Dunkelman and Keller, ASIACRYPT 2002; independent exhaustive enumeration of this toy | `src/crypto/difflin.test.ts` |
 
 Beyond the KATs, the suite pins the claims the demo makes on screen: that the attack recovers the subkey nibble for every key over the full codebook; that it fails on the four-round cipher; that the LAT satisfies Parseval's identity and the trail correlations match a brute-force count over the real round function; and — exhaustively, over all 3,208 candidate mask pairs — that none of them names the correct low nibble for every test key under the Heys S-box, which is why the UI reports that nibble as resistant rather than showing an unexplained failure.
 
-**30 behaviour tests** (Playwright, `e2e/behaviour.spec.ts`) cover what axe cannot — the demo's story and its state machine. Each pins the key and sampling seed through the URL, so a failure means the narrative changed, not that a random draw went the other way. The differential–linear checks pin the join, fixed Heys/3-round boundary, heuristic stack, byte and nibble candidate spaces, aligned recovery, held-out verification, control cancellation, finite-sample control wording, tie ranks, stale rankings, URL persistence, keyboard focus across control rerenders and stale or in-flight success curves. Existing checks still cover the default attack, sampling, advanced relations, hidden-key lifecycle, copied links, keyboard reachability, reduced motion and horizontal reflow at 320, 390, 768 and 1440px.
+**31 behaviour tests** (Playwright, `e2e/behaviour.spec.ts`) cover what axe cannot — the demo's story and its state machine. Each pins the key and sampling seed through the URL, so a failure means the narrative changed, not that a random draw went the other way. The differential–linear checks pin the join, fixed Heys/3-round boundary, heuristic stack, byte and nibble candidate spaces, aligned recovery, held-out verification, control cancellation, finite-sample control wording, tie ranks, stale rankings, URL persistence, keyboard focus across control rerenders and stale or in-flight success curves. Existing checks still cover the default attack, sampling, advanced relations, hidden-key lifecycle, copied links, keyboard reachability, reduced motion and horizontal reflow at 320, 390, 768 and 1440px.
 
-**Accessibility is gated in CI.** `@axe-core/playwright` scans the dark-theme production build for WCAG 2.1 A/AA violations at wide and 380px viewports, after a spec drives every exhibit through its learner-visible states, including both differential–linear designs and the measured curve. Zero violations, or the deploy does not run. (This gate has already caught two real defects: a hover state that dropped white-on-indigo to 4.46:1, and a muted-on-tinted LAT cell.)
+**14 Challenge browser tests** (Playwright, `e2e/challenge.spec.ts`) run the starters, the worked solutions and the control in the page's own Python, the four-round exercise, wrong answers and requests, broken Python, shared links, and axe at three screen widths. **16 kit tests** (`python/tests/test_kit.py`, run by `npm test`) check that the Python kit plays by the same rules. **37 deliberate mistakes** in the rules of the Challenge, applied one at a time by `npm run test:challenge-mutations`, must each make their named unit test fail.
+
+**Accessibility is gated in CI.** `@axe-core/playwright` scans the dark-theme production build for WCAG 2.1 A/AA violations at wide and 380px viewports, after a spec drives every exhibit through its learner-visible states, including both differential–linear designs, the measured curve, and the Challenge after a finished batch and after a stopped run. Zero violations, or the deploy does not run. (This gate has already caught two real defects: a hover state that dropped white-on-indigo to 4.46:1, and a muted-on-tinted LAT cell.)
 
 **Fifteen targeted mutations are gated in CI.** Each mutation first proves its named browser test is green on an exact baseline artifact, changes one security-critical line, requires an assertion failure with zero retries or skips, restores the source, then proves the artifact hash and owning test return to baseline. The exact per-mutant hashes, diffs and assertion failures are retained as the workflow's `differential-linear-mutation-evidence` artifact instead of committing evidence that would go stale after the next source change.
 

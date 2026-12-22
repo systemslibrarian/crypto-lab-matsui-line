@@ -38,6 +38,7 @@ import { renderTrace } from './ui/cipher.js';
 import { renderLatDetail, renderLatTable, type TrailCell } from './ui/lat.js';
 import { renderDecay, renderPilingResult, renderTrailSteps, renderTrailTruth, type DecayPoint } from './ui/piling.js';
 import { renderScreening, renderVerdict } from './ui/attackView.js';
+import { mountMatsuiChallenge } from './student-challenge';
 import {
   renderCounters,
   renderCountersIdle,
@@ -604,7 +605,8 @@ function render(): void {
 }
 
 function syncUrl(): void {
-  window.history.replaceState(null, '', `${window.location.pathname}${toSearch(experiment)}`);
+  // Keep the fragment: links such as #challenge and the Challenge's #share= must survive a redraw.
+  window.history.replaceState(null, '', `${window.location.pathname}${toSearch(experiment)}${window.location.hash}`);
 }
 
 /* ── Running the attack ────────────────────────────────────────────── */
@@ -1074,7 +1076,7 @@ $('dl-measure-cancel').addEventListener('click', () => {
 
 /* ── Wayfinder ─────────────────────────────────────────────────────── */
 
-const wayfinderTargets = ['attack', 'mechanism', 'advanced', 'samples', 'honesty'];
+const wayfinderTargets = ['attack', 'mechanism', 'advanced', 'samples', 'honesty', 'challenge'];
 if ('IntersectionObserver' in window) {
   const links = new Map(
     wayfinderTargets.map((id) => [id, document.querySelector<HTMLAnchorElement>(`.wayfinder a[data-way="${id}"]`)]),
@@ -1099,6 +1101,19 @@ if ('IntersectionObserver' in window) {
 
 mountAdvanced($('advanced'));
 render();
+
+// The Challenge stands after the exhibits, outside <main>. render() never draws it again,
+// so a student's program stays while the exhibits change.
+const challenge = $('challenge');
+mountMatsuiChallenge(challenge);
+// Earlier Challenge links in the Crypto Lab catalog used these two names.
+const openOldLinks = (): void => {
+  if (window.location.hash !== '#student-adversary' && window.location.hash !== '#attack-challenge') return;
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#challenge`);
+  challenge.scrollIntoView({ block: 'start' });
+};
+openOldLinks();
+window.addEventListener('hashchange', openOldLinks);
 
 console.info(
   [

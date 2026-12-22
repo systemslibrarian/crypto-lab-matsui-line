@@ -1,0 +1,232 @@
+{
+  "recordedAt": "2026-12-22T15:40:35.564Z",
+  "testFile": "src/challenge/linear-key-ranking.test.ts",
+  "sourceSha256": "03298a54a5a8578ecc49c1857cbafd4846c48a9b79782c3ed0e37e9fb12d8df6",
+  "baselineArtifactSha256": "76d70af6b47f090d93a4280b2155c0f53e403e11107144c264bb9d0bd4d504a2",
+  "restoredArtifactSha256": "76d70af6b47f090d93a4280b2155c0f53e403e11107144c264bb9d0bd4d504a2",
+  "mutations": [
+    {
+      "name": "a ranking that contains the nibble anywhere wins",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "e733b40e5876fffdb8b7c2a937cff3cb39c8d6424222cba8663a49dedb3b4fc6",
+      "failedTest": "wins only when the first candidate is the high nibble of the final subkey"
+    },
+    {
+      "name": "the last candidate counts instead of the first",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "78b98c80608e69c4d5365a10d3e026d8bd63390a1a4275af3443d8816278035d",
+      "failedTest": "wins only when the first candidate is the high nibble of the final subkey"
+    },
+    {
+      "name": "the target is the low nibble of the final subkey",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "f0acededebaf6f878a85bcdd69f931b0f1f13cfaec39d826bb5cc519e1afcc5e",
+      "failedTest": "wins only when the first candidate is the high nibble of the final subkey"
+    },
+    {
+      "name": "the target is the subkey before the final one",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "c2507113930462c6be76058e9da81a7c1962048cd3cdab38f8ec32d9475001d9",
+      "failedTest": "wins only when the first candidate is the high nibble of the final subkey"
+    },
+    {
+      "name": "the place is counted from 0",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "113f64eaaefc5690c77255b52684459435c6d9b2619989026d400e924be14dde",
+      "failedTest": "wins only when the first candidate is the high nibble of the final subkey"
+    },
+    {
+      "name": "four rounds are played as three",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "e7acc5a6044b4c3895a2bc2ce2998cf90effeb29f021f64a3a25cceb719c940b",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "three rounds are played as four",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "d9e40eed2818562a7974789a0d2dfb222664264aea899a42e473b298b9da2021",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "the ciphertexts come from one round fewer",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "70be9a1bb943a0d20c49cef68cd301b0dcc580c65335cb9493b7dfb5eff59743",
+      "failedTest": "reproduces the separately computed ciphertexts, counts and rankings"
+    },
+    {
+      "name": "the plaintext is sent in place of its ciphertext",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "a409d1405f4e29e668771a73a76889b6822952c36d0795d35fdb0b5cb7a72b1b",
+      "failedTest": "reproduces the separately computed ciphertexts, counts and rankings"
+    },
+    {
+      "name": "info() shows the inverse S-box",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "c55b1da88684e2098688718f6326b9dfa147f0b27c0035c95285ae1a458bed48",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info() shows the wiring backwards",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "6f78c07f494782f1d5de9e855e2c7cb80e078ca72d1fa839c405c215b24711e6",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info() names a wrong block size",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "3321eac02346d105ca4bfd9bcbe0bf34245f05d1aafc34336bf94fb92ac1e5d4",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info() names a wrong budget",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "81491b0dd3ca3d1e1a9a6e969bb2538b1c44714134a52f6e867c1832f81498ae",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info() names a wrong number of rounds",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "afa5e2b8552f6627cc540ab664cf1207dc78c620695f74dc2f85e63bc6257987",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info() names a wrong target",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "0c165ab871f36a2a2b32a23967c343d0ec193d2584e38e5a9e4275da68097b3b",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "every game uses the same subkeys",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "9f166e891935592b16e346b049a09a65c12167c3322c875b89bcf1a43d305a0a",
+      "failedTest": "takes new subkeys and a new order of plaintexts for every game"
+    },
+    {
+      "name": "the subkeys follow a fixed pattern",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "e5170a2a9b9ada90a7737f9965526273d70b91b1891b29f1565aae009ca24a7c",
+      "failedTest": "takes new subkeys and a new order of plaintexts for every game"
+    },
+    {
+      "name": "a game has one subkey too few",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "9072047f404b2d09cd294a40a8b71119895c1f9bb4bad6d652d52fe00e93b987",
+      "failedTest": "takes new subkeys and a new order of plaintexts for every game"
+    },
+    {
+      "name": "the plaintexts come in the same order in every game",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "c572a52a429ffa9e91ebce53ffcaec46a2328fc8a0c63a7d3a17c8e522419aba",
+      "failedTest": "takes new subkeys and a new order of plaintexts for every game"
+    },
+    {
+      "name": "every call starts again from the first plaintext",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "e646663f80bd3eb5e7dc172db615ceac209b2083ccd7ae28189a230c2763f1cc",
+      "failedTest": "hands out every plaintext at most once, and later calls continue where the earlier stopped"
+    },
+    {
+      "name": "the pairs used are not counted",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "dca713b5a1dce74759b65c87fad08f4cd78d7a0e80707a953cbecb27bfd76ce9",
+      "failedTest": "records the subkeys, the ranking, the place and the pairs used"
+    },
+    {
+      "name": "the record keeps a different ranking",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "c55c0f807f7108126cd725a9486299a9fcd33f10203194ceafba6c151a629199",
+      "failedTest": "records the subkeys, the ranking, the place and the pairs used"
+    },
+    {
+      "name": "the record leaves out the final subkey",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "be4c18b4cfb7165802977d655da195274af867cef3f42c244a3df7a9684793c5",
+      "failedTest": "records the subkeys, the ranking, the place and the pairs used"
+    },
+    {
+      "name": "one more pair than the budget is allowed",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "28d6359ef06495e5f57c6a80620e6f9230f6ec85e7e8a1dee05394a6ded0cf32",
+      "failedTest": "allows 256 known pairs and eight free info calls in one game"
+    },
+    {
+      "name": "the budget counts calls instead of pairs",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "4009ef673b13b88c7d656ee202f4cbebba76ef5539ea9850fe094f201e9ee6be",
+      "failedTest": "allows 256 known pairs and eight free info calls in one game"
+    },
+    {
+      "name": "one more info call is allowed",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "df9beff117da4ebc8857543a2e53ea33fd54c0c0e5544b01f073946e599fc3d1",
+      "failedTest": "allows 256 known pairs and eight free info calls in one game"
+    },
+    {
+      "name": "a request for more than 256 pairs is not refused as a wrong request",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "bb9982eee2359cbef1025a64227d687f581ef4196aba38cfbbc86ee4f696b2d0",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "a request for 0 pairs is allowed",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "0c3b63a0e3c2f7f28d8a89224aaed4222df41ce178b5b5bd2c5e620eb25f0d0b",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "3f6a7e7840626c98be745861839aa09498dacc5b9c5eee2cdbb891ab4fc08a6f",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "an answer that is not a list goes on to the length check",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "e2169667964f24ce6ae8d9ecea406d25f123f5d665c1d28823945f161c282206",
+      "failedTest": "stops the game on an answer that is not a ranking of the 16 candidates"
+    },
+    {
+      "name": "a list with fewer than 16 candidates is accepted",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "a28569c86ec9a184c411a2bc6bc52f697dfbab0a979be13bbaae0554d8fe3c1f",
+      "failedTest": "stops the game on an answer that is not a ranking of the 16 candidates"
+    },
+    {
+      "name": "candidates outside 0 to 15 are accepted",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "6a6a88b27f476f0d254d09e9e5210948ceda66b803b7105232dac929358dee16",
+      "failedTest": "stops the game on an answer that is not a ranking of the 16 candidates"
+    },
+    {
+      "name": "a candidate may come twice",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "89faf0fb3d8735cd5eff7532866d17b7772b35c02997f73afef2b88a2e4ff8f8",
+      "failedTest": "stops the game on an answer that is not a ranking of the 16 candidates"
+    },
+    {
+      "name": "text, true and null count as whole numbers",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "676e9b4ac28ec830e497c2201d47e343a4bad0b5b6a7953f7f9040333c987726",
+      "failedTest": "stops the game on an answer that is not a ranking of the 16 candidates"
+    },
+    {
+      "name": "a program without pairs gets the general reason",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "a3815615dadd8d228d4c2c815ccbd0fb1c92e97e5d2c76ecd65f947d8268e987",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the four-round reason is given also without all pairs",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "041f30a3349e9af29cba2a0c4fcd34792f7c6864ce7251a098eb58ec05a3bea8",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the explanation names the wrong subkey",
+      "file": "src/challenge/linear-key-ranking.ts",
+      "artifactSha256": "03c822eaf4c3f03ed365ef8eea4aae204da29d626bd234120f2e220b307527a7",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    }
+  ],
+  "allKilled": true
+}

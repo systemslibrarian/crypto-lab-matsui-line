@@ -235,7 +235,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The Challenge runs Python in a sandboxed frame without storage; the theme belongs to the top frame only.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -253,7 +257,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#app section')).toHaveCount(11);
   await expect(page.locator('#reduced-chacha')).toBeVisible();
   await expect(page.locator('#chacha-research-heading')).toHaveText('Research context: reduced-round ChaCha');
-  await expect(page.locator('.wayfinder a')).toHaveCount(5);
+  await expect(page.locator('.wayfinder a')).toHaveCount(6);
 
   // ── The shipped experiment ───────────────────────────────────────────────
   // Every one of these is a radio the segmented controls build at runtime; the
@@ -300,8 +304,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // reason four of this lab's controls are not reachable at first paint; the
   // composition exhibit keeps its path table and heuristic stack behind two of
   // its own, shut at first paint like every other.
-  await expect(page.locator('details')).toHaveCount(7);
-  await expect(page.locator('details[open]')).toHaveCount(0);
+  // Counted inside #app: the Challenge after <main> brings its own disclosures.
+  await expect(page.locator('#app details')).toHaveCount(7);
+  await expect(page.locator('#app details[open]')).toHaveCount(0);
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);
@@ -1087,7 +1092,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   // ── Everything open ──────────────────────────────────────────────────────
   await openAllDisclosures(page);
-  await expect(page.locator('details[open]')).toHaveCount(7);
+  await expect(page.locator('#app details[open]')).toHaveCount(7);
   await scanAt('the finished page with all seven disclosures open');
   await soft(() => expectFocusVisibleThroughTabOrder(page, `${theme} / fully populated`));
 
@@ -1128,4 +1133,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await settle(page);
     await scanAt(`pinned composition: the ${expected} verdict (${what})`);
   }
+
+  // ── The Challenge ────────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run that stopped on an
+  // error. Neither program prints, so the printed-output box stays hidden.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('the Challenge after a finished batch');
+  await page.locator('#student-code').fill('def recover(oracle) -> list[int]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('the Challenge after a run that stopped on an error');
 }

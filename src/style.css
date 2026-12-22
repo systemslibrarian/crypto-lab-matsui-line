@@ -2014,6 +2014,85 @@ details > dl {
   margin-top: 1.1rem;
 }
 
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+#app > .challenge-callout {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background-color: var(--accent-soft);
+}
+
+#app > .challenge-callout a {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-2);
+  --student-surface-3: var(--bg-2);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-accent: var(--accent-text);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--bg);
+  --student-neutral: var(--neutral);
+  --student-neutral-bg: var(--panel-2);
+  --student-warning: var(--focus);
+  --student-warning-bg: var(--panel-2);
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: var(--panel-2);
+  --student-alarm-ink: var(--text);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--panel-2);
+  --student-ok-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  box-sizing: border-box;
+  /* The same width as the exhibits inside #app. */
+  width: calc(100% - 2 * clamp(0.9rem, 3vw, 2rem));
+  max-width: calc(76rem - 2 * clamp(0.9rem, 3vw, 2rem));
+  margin: 0 auto 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
+/* The footer stands after the Challenge, outside #app, with the width and links it had inside. */
+body > .scripture-footer {
+  box-sizing: border-box;
+  width: calc(100% - 2 * clamp(0.9rem, 3vw, 2rem));
+  max-width: calc(76rem - 2 * clamp(0.9rem, 3vw, 2rem));
+  margin: 2rem auto;
+}
+
+body > .scripture-footer a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+body > .scripture-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+body > .scripture-footer a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

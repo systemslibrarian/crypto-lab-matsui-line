@@ -8,3 +8,4 @@ test-results
 chat.md
 mutation-logs
 mutation-evidence.json
+__pycache__/
