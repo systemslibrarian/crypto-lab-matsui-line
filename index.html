@@ -703,27 +703,40 @@
 </section>
 </main>
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-    <footer class="scripture-footer">
-      <p>
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">crypto-lab-biham-lens</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">crypto-lab-aes-modes</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">crypto-lab-enigma-forge</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">crypto-lab-vigenere-break</a>
-      </p>
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
 <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Source of the toy SPN&#39;s S-box.</strong> Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. <a href="https://doi.org/10.1080/0161-110291890885" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-110291890885</a>. A step-by-step tutorial that applies linear and differential cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab&#39;s Heys S-box, the two published approximations its tests check and the piling-up worked example come from it.</li>
+      <li><strong>Original linear cryptanalysis paper.</strong> Mitsuru Matsui. Linear Cryptanalysis Method for DES Cipher. Advances in Cryptology – EUROCRYPT ’93, Lecture Notes in Computer Science, pp. 386–397, 1994. <a href="https://doi.org/10.1007/3-540-48285-7_33" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48285-7_33</a>. The paper that introduced linear cryptanalysis, applied to DES. Exhibit 1 and the Challenge implement its Algorithm 2, and the success rates the lab checks against Matsui&#39;s formula come from its section 4.</li>
+      <li><strong>Linear hulls against single trails.</strong> Tomer Ashur, Vincent Rijmen. On Linear Hulls and Trails. Progress in Cryptology – INDOCRYPT 2016, Lecture Notes in Computer Science, pp. 269–286, 2016. <a href="https://doi.org/10.1007/978-3-319-49890-4_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-49890-4_15</a>. Shows on the block cipher Simon how many trails with similar contributions form linear hulls, which complicate estimates of a cipher&#39;s resistance and can make Matsui&#39;s Algorithm 1 behave erratically. Exhibit 5 shows the same gap on the toy cipher: over three rounds the measured bias departs from the piling-up prediction and changes with the key. An open copy is ePrint 2016/088.</li>
+      <li><strong>The wrong-key hypothesis of Algorithm 2.</strong> Andrey Bogdanov, Elmar Tischhauser. On the Wrong Key Randomisation and Key Equivalence Hypotheses in Matsui’s Algorithm 2. Fast Software Encryption, Lecture Notes in Computer Science, pp. 19–38, 2014. <a href="https://doi.org/10.1007/978-3-662-43933-3_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43933-3_2</a>. Examines two assumptions that Algorithm 2 rests on: that a wrong key guess gives an unbiased count, and that the bias is about the same for every key. This lab shows both failing on its toy cipher, where some strong approximations never separate the right guess from an impostor and the three-round bias depends on the key.</li>
+      <li><strong>Success probability of the attack.</strong> Ali Aydın Selçuk. On Probability of Success in Linear and Differential Cryptanalysis. Journal of Cryptology 21(1), pp. 131–147, 2008. <a href="https://doi.org/10.1007/s00145-007-9013-7" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-007-9013-7</a>. Studies how likely a linear or differential attack is to succeed with a given amount of data. Exhibit 7 measures that probability on the toy cipher, and the Challenge asks students to compare their own measured success rate with Matsui&#39;s formula.</li>
+      <li><strong>Original differential-linear attack.</strong> Susan K. Langford, Martin E. Hellman. Differential-Linear Cryptanalysis. Advances in Cryptology – CRYPTO ’94, Lecture Notes in Computer Science, pp. 17–25, 1994. <a href="https://doi.org/10.1007/3-540-48658-5_3" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48658-5_3</a>. The paper that named differential-linear cryptanalysis, which joins a short differential to a linear approximation and works on pairs of chosen plaintexts. Exhibit 9 builds that composition on the toy cipher, starting from the bias 2·ε² of the original probability-one form.</li>
+      <li><strong>Differential-linear attack with a probabilistic differential.</strong> Eli Biham, Orr Dunkelman, Nathan Keller. Enhancing Differential-Linear Cryptanalysis. Advances in Cryptology – ASIACRYPT 2002, Lecture Notes in Computer Science, pp. 254–266, 2002. <a href="https://doi.org/10.1007/3-540-36178-2_16" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-36178-2_16</a>. Extends the attack to differentials that hold only with probability p, the source of the 2·p·ε² estimate that Exhibit 9 computes and then compares with its path-aware sum and the bias measured over the full codebook.</li>
       <li><strong>AES comparison construction.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES standard for the separate AES comparison.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">Enigma Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">Vigenère Break</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
 
 
     <script type="module" src="/src/main.ts"></script>

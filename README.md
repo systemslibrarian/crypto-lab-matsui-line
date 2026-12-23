@@ -121,13 +121,6 @@ npm run dev
 
 `npm test` runs the unit suite; `npm run build && npm run test:a11y` runs the production build through the browser and accessibility gate. `npm run test:mutations` proves the differential–linear claim tests reject fifteen targeted source mutations.
 
-## Related Demos
-
-- [crypto-lab-biham-lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/) — differential cryptanalysis of the same toy SPN. The pair-mate attack, and the direct comparison this demo is built against.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the cipher whose S-box was chosen to survive this attack.
-- [crypto-lab-enigma-forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) — statistical cryptanalysis a generation earlier.
-- [crypto-lab-vigenere-break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) — bias-counting against a classical cipher.
-
 ## Build & Verify
 
 **148 unit tests** (Vitest, colocated in `src/`), 14 of them for the Challenge, including these known-answer tests:
@@ -177,8 +170,28 @@ The live demo links [EUROCRYPT 2025 bit-puncturing research](https://eprint.iacr
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Source of the toy SPN's S-box.** Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. [doi:10.1080/0161-110291890885](https://doi.org/10.1080/0161-110291890885). A step-by-step tutorial that applies linear and differential cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab's Heys S-box, the two published approximations its tests check and the piling-up worked example come from it.
+- **Original linear cryptanalysis paper.** Mitsuru Matsui. Linear Cryptanalysis Method for DES Cipher. Advances in Cryptology – EUROCRYPT ’93, Lecture Notes in Computer Science, pp. 386–397, 1994. [doi:10.1007/3-540-48285-7_33](https://doi.org/10.1007/3-540-48285-7_33). The paper that introduced linear cryptanalysis, applied to DES. Exhibit 1 and the Challenge implement its Algorithm 2, and the success rates the lab checks against Matsui's formula come from its section 4.
+- **Linear hulls against single trails.** Tomer Ashur, Vincent Rijmen. On Linear Hulls and Trails. Progress in Cryptology – INDOCRYPT 2016, Lecture Notes in Computer Science, pp. 269–286, 2016. [doi:10.1007/978-3-319-49890-4_15](https://doi.org/10.1007/978-3-319-49890-4_15). Shows on the block cipher Simon how many trails with similar contributions form linear hulls, which complicate estimates of a cipher's resistance and can make Matsui's Algorithm 1 behave erratically. Exhibit 5 shows the same gap on the toy cipher: over three rounds the measured bias departs from the piling-up prediction and changes with the key. An open copy is ePrint 2016/088.
+- **The wrong-key hypothesis of Algorithm 2.** Andrey Bogdanov, Elmar Tischhauser. On the Wrong Key Randomisation and Key Equivalence Hypotheses in Matsui’s Algorithm 2. Fast Software Encryption, Lecture Notes in Computer Science, pp. 19–38, 2014. [doi:10.1007/978-3-662-43933-3_2](https://doi.org/10.1007/978-3-662-43933-3_2). Examines two assumptions that Algorithm 2 rests on: that a wrong key guess gives an unbiased count, and that the bias is about the same for every key. This lab shows both failing on its toy cipher, where some strong approximations never separate the right guess from an impostor and the three-round bias depends on the key.
+- **Success probability of the attack.** Ali Aydın Selçuk. On Probability of Success in Linear and Differential Cryptanalysis. Journal of Cryptology 21(1), pp. 131–147, 2008. [doi:10.1007/s00145-007-9013-7](https://doi.org/10.1007/s00145-007-9013-7). Studies how likely a linear or differential attack is to succeed with a given amount of data. Exhibit 7 measures that probability on the toy cipher, and the Challenge asks students to compare their own measured success rate with Matsui's formula.
+- **Original differential-linear attack.** Susan K. Langford, Martin E. Hellman. Differential-Linear Cryptanalysis. Advances in Cryptology – CRYPTO ’94, Lecture Notes in Computer Science, pp. 17–25, 1994. [doi:10.1007/3-540-48658-5_3](https://doi.org/10.1007/3-540-48658-5_3). The paper that named differential-linear cryptanalysis, which joins a short differential to a linear approximation and works on pairs of chosen plaintexts. Exhibit 9 builds that composition on the toy cipher, starting from the bias 2·ε² of the original probability-one form.
+- **Differential-linear attack with a probabilistic differential.** Eli Biham, Orr Dunkelman, Nathan Keller. Enhancing Differential-Linear Cryptanalysis. Advances in Cryptology – ASIACRYPT 2002, Lecture Notes in Computer Science, pp. 254–266, 2002. [doi:10.1007/3-540-36178-2_16](https://doi.org/10.1007/3-540-36178-2_16). Extends the attack to differentials that hold only with probability p, the source of the 2·p·ε² estimate that Exhibit 9 computes and then compares with its path-aware sum and the bias measured over the full codebook.
 - **AES comparison construction.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES standard for the separate AES comparison.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/)
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
+
+<!-- END GENERATED RELATED DEMOS -->

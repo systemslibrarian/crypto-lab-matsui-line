@@ -17,6 +17,127 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL18475",
+      "doi": "10.1080/0161-110291890885",
+      "title": "A Tutorial on Linear and Differential Cryptanalysis",
+      "authors": [
+        "Howard M. Heys"
+      ],
+      "year": "2002",
+      "venue": "Cryptologia",
+      "publisher": "Taylor & Francis",
+      "volume": "26",
+      "issue": "3",
+      "pages": "189-221",
+      "citation": "Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890885",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the title in capitals, 2002, first author Howard M. Heys, volume 26, issue 3; it matches the catalog row. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL15178",
+      "doi": "10.1007/3-540-48285-7_33",
+      "title": "Linear Cryptanalysis Method for DES Cipher",
+      "authors": [
+        "Mitsuru Matsui"
+      ],
+      "year": "1994",
+      "venue": "Advances in Cryptology – EUROCRYPT ’93",
+      "publisher": "Springer Science+Business Media",
+      "pages": "386-397",
+      "citation": "Mitsuru Matsui. Linear Cryptanalysis Method for DES Cipher. Advances in Cryptology – EUROCRYPT ’93, Lecture Notes in Computer Science, pp. 386–397, 1994.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48285-7_33",
+      "checkedUtc": "2026-12-23",
+      "note": "The catalog row gives the title with a DOI suffix appended, no year and no authors; its venue is EUROCRYPT 1993. OpenAlex gives the title, 1994 (the proceedings year) and Mitsuru Matsui. OpenAlex has no abstract; the note rests on the title and on the lab's own known-answer tests, which cite section 4."
+    },
+    {
+      "catalogId": "EP2016-0088",
+      "doi": "10.1007/978-3-319-49890-4_15",
+      "title": "On Linear Hulls and Trails",
+      "authors": [
+        "Tomer Ashur",
+        "Vincent Rijmen"
+      ],
+      "year": "2016",
+      "venue": "Progress in Cryptology – INDOCRYPT 2016",
+      "publisher": "Springer Science+Business Media",
+      "pages": "269-286",
+      "citation": "Tomer Ashur, Vincent Rijmen. On Linear Hulls and Trails. Progress in Cryptology – INDOCRYPT 2016, Lecture Notes in Computer Science, pp. 269–286, 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-49890-4_15",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, 2016 and first author match the catalog row. OpenAlex has no abstract for this DOI; it lists ePrint 2016/088 among its locations, and the note was checked against the abstract of that ePrint version (OpenAlex W2950267882, On Linear Hulls and Trails in Simon)."
+    },
+    {
+      "catalogId": "CL13465",
+      "doi": "10.1007/978-3-662-43933-3_2",
+      "title": "On the Wrong Key Randomisation and Key Equivalence Hypotheses in Matsui’s Algorithm 2",
+      "authors": [
+        "Andrey Bogdanov",
+        "Elmar Tischhauser"
+      ],
+      "year": "2014",
+      "venue": "Fast Software Encryption",
+      "publisher": "Springer Science+Business Media",
+      "pages": "19-38",
+      "citation": "Andrey Bogdanov, Elmar Tischhauser. On the Wrong Key Randomisation and Key Equivalence Hypotheses in Matsui’s Algorithm 2. Fast Software Encryption, Lecture Notes in Computer Science, pp. 19–38, 2014.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-43933-3_2",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, 2014 and first author match the catalog row. OpenAlex has no abstract; the note stays at the two hypotheses the title names."
+    },
+    {
+      "catalogId": "CL16460",
+      "doi": "10.1007/s00145-007-9013-7",
+      "title": "On Probability of Success in Linear and Differential Cryptanalysis",
+      "authors": [
+        "Ali Aydın Selçuk"
+      ],
+      "year": "2008",
+      "venue": "Journal of Cryptology",
+      "publisher": "Springer Science+Business Media",
+      "volume": "21",
+      "issue": "1",
+      "pages": "131-147",
+      "citation": "Ali Aydın Selçuk. On Probability of Success in Linear and Differential Cryptanalysis. Journal of Cryptology 21(1), pp. 131–147, 2008.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-007-9013-7",
+      "checkedUtc": "2026-12-23",
+      "note": "Title and first author match the catalog row (year 2008). OpenAlex dates the work 2007 (published online 2007-09-14); the citation gives the 2008 volume and issue. OpenAlex has no abstract; the note stays at the title."
+    },
+    {
+      "catalogId": "CL14305",
+      "doi": "10.1007/3-540-48658-5_3",
+      "title": "Differential-Linear Cryptanalysis",
+      "authors": [
+        "Susan K. Langford",
+        "Martin E. Hellman"
+      ],
+      "year": "1994",
+      "venue": "Advances in Cryptology – CRYPTO ’94",
+      "publisher": "Springer Nature",
+      "pages": "17-25",
+      "citation": "Susan K. Langford, Martin E. Hellman. Differential-Linear Cryptanalysis. Advances in Cryptology – CRYPTO ’94, Lecture Notes in Computer Science, pp. 17–25, 1994.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48658-5_3",
+      "checkedUtc": "2026-12-23",
+      "note": "Title and first author match the catalog row (year 1994, CRYPTO ’94). OpenAlex dates this DOI 2007-08-09, the date of the Springer online copy, with source Springer eBooks. OpenAlex has no abstract; the note stays at the title and at the bias the lab itself attributes to this paper."
+    },
+    {
+      "catalogId": "CL15826",
+      "doi": "10.1007/3-540-36178-2_16",
+      "title": "Enhancing Differential-Linear Cryptanalysis",
+      "authors": [
+        "Eli Biham",
+        "Orr Dunkelman",
+        "Nathan Keller"
+      ],
+      "year": "2002",
+      "venue": "Advances in Cryptology – ASIACRYPT 2002",
+      "publisher": "Springer Science+Business Media",
+      "pages": "254-266",
+      "citation": "Eli Biham, Orr Dunkelman, Nathan Keller. Enhancing Differential-Linear Cryptanalysis. Advances in Cryptology – ASIACRYPT 2002, Lecture Notes in Computer Science, pp. 254–266, 2002.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-36178-2_16",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, 2002 and first author match the catalog row. OpenAlex has no abstract; the note stays at the title and at the estimate the lab itself attributes to this paper."
     }
   ]
 }

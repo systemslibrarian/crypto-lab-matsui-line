@@ -1,0 +1,6 @@
+[
+  { "id": "biham-lens", "title": "Biham Lens" },
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "enigma-forge", "title": "Enigma Forge" },
+  { "id": "vigenere-break", "title": "Vigenère Break" }
+]

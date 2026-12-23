@@ -1,5 +1,61 @@
 [
   {
+    "label": "Source of the toy SPN's S-box",
+    "citation": "Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002.",
+    "doi": "10.1080/0161-110291890885",
+    "catalogId": "CL18475",
+    "checkedUtc": "2026-12-23",
+    "note": "A step-by-step tutorial that applies linear and differential cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab's Heys S-box, the two published approximations its tests check and the piling-up worked example come from it."
+  },
+  {
+    "label": "Original linear cryptanalysis paper",
+    "citation": "Mitsuru Matsui. Linear Cryptanalysis Method for DES Cipher. Advances in Cryptology – EUROCRYPT ’93, Lecture Notes in Computer Science, pp. 386–397, 1994.",
+    "doi": "10.1007/3-540-48285-7_33",
+    "catalogId": "CL15178",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced linear cryptanalysis, applied to DES. Exhibit 1 and the Challenge implement its Algorithm 2, and the success rates the lab checks against Matsui's formula come from its section 4."
+  },
+  {
+    "label": "Linear hulls against single trails",
+    "citation": "Tomer Ashur, Vincent Rijmen. On Linear Hulls and Trails. Progress in Cryptology – INDOCRYPT 2016, Lecture Notes in Computer Science, pp. 269–286, 2016.",
+    "doi": "10.1007/978-3-319-49890-4_15",
+    "catalogId": "EP2016-0088",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows on the block cipher Simon how many trails with similar contributions form linear hulls, which complicate estimates of a cipher's resistance and can make Matsui's Algorithm 1 behave erratically. Exhibit 5 shows the same gap on the toy cipher: over three rounds the measured bias departs from the piling-up prediction and changes with the key. An open copy is ePrint 2016/088."
+  },
+  {
+    "label": "The wrong-key hypothesis of Algorithm 2",
+    "citation": "Andrey Bogdanov, Elmar Tischhauser. On the Wrong Key Randomisation and Key Equivalence Hypotheses in Matsui’s Algorithm 2. Fast Software Encryption, Lecture Notes in Computer Science, pp. 19–38, 2014.",
+    "doi": "10.1007/978-3-662-43933-3_2",
+    "catalogId": "CL13465",
+    "checkedUtc": "2026-12-23",
+    "note": "Examines two assumptions that Algorithm 2 rests on: that a wrong key guess gives an unbiased count, and that the bias is about the same for every key. This lab shows both failing on its toy cipher, where some strong approximations never separate the right guess from an impostor and the three-round bias depends on the key."
+  },
+  {
+    "label": "Success probability of the attack",
+    "citation": "Ali Aydın Selçuk. On Probability of Success in Linear and Differential Cryptanalysis. Journal of Cryptology 21(1), pp. 131–147, 2008.",
+    "doi": "10.1007/s00145-007-9013-7",
+    "catalogId": "CL16460",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies how likely a linear or differential attack is to succeed with a given amount of data. Exhibit 7 measures that probability on the toy cipher, and the Challenge asks students to compare their own measured success rate with Matsui's formula."
+  },
+  {
+    "label": "Original differential-linear attack",
+    "citation": "Susan K. Langford, Martin E. Hellman. Differential-Linear Cryptanalysis. Advances in Cryptology – CRYPTO ’94, Lecture Notes in Computer Science, pp. 17–25, 1994.",
+    "doi": "10.1007/3-540-48658-5_3",
+    "catalogId": "CL14305",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that named differential-linear cryptanalysis, which joins a short differential to a linear approximation and works on pairs of chosen plaintexts. Exhibit 9 builds that composition on the toy cipher, starting from the bias 2·ε² of the original probability-one form."
+  },
+  {
+    "label": "Differential-linear attack with a probabilistic differential",
+    "citation": "Eli Biham, Orr Dunkelman, Nathan Keller. Enhancing Differential-Linear Cryptanalysis. Advances in Cryptology – ASIACRYPT 2002, Lecture Notes in Computer Science, pp. 254–266, 2002.",
+    "doi": "10.1007/3-540-36178-2_16",
+    "catalogId": "CL15826",
+    "checkedUtc": "2026-12-23",
+    "note": "Extends the attack to differentials that hold only with probability p, the source of the 2·p·ε² estimate that Exhibit 9 computes and then compares with its path-aware sum and the bias measured over the full codebook."
+  },
+  {
     "label": "AES comparison construction",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",
