@@ -257,7 +257,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#app section')).toHaveCount(11);
   await expect(page.locator('#reduced-chacha')).toBeVisible();
   await expect(page.locator('#chacha-research-heading')).toHaveText('Research context: reduced-round ChaCha');
-  await expect(page.locator('.wayfinder a')).toHaveCount(6);
+  // The exhibit strip links each of the ten exhibits, then the Challenge.
+  await expect(page.locator('nav.exhibit-strip a.exhibit-strip-item')).toHaveCount(11);
 
   // ── The shipped experiment ───────────────────────────────────────────────
   // Every one of these is a radio the segmented controls build at runtime; the

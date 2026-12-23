@@ -154,7 +154,8 @@
     else dedupeBanner();
   })();
 </script>
-    
+
+    <div class="page-column">
     <main id="app" class="shell">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -182,13 +183,20 @@
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
 
-      <nav class="wayfinder" aria-label="Sections of this demo">
-        <a href="#attack" data-way="attack"><span class="way-num">1</span> Break it</a>
-        <a href="#mechanism" data-way="mechanism"><span class="way-num">2</span> Explain it</a>
-        <a href="#advanced" data-way="advanced"><span class="way-num">3</span> More masks</a>
-        <a href="#samples" data-way="samples"><span class="way-num">4</span> Stress it</a>
-        <a href="#honesty" data-way="honesty"><span class="way-num">5</span> Limits</a>
-        <a href="#challenge" data-way="challenge"><span class="way-num">6</span> Challenge</a>
+      <nav class="exhibit-strip wayfinder" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#attack" data-way="attack"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break the toy cipher</a></li>
+          <li><a class="exhibit-strip-item" href="#mechanism" data-way="mechanism"><span class="exhibit-strip-num" aria-hidden="true">02</span> Why did that work?</a></li>
+          <li><a class="exhibit-strip-item" href="#cipher" data-way="cipher"><span class="exhibit-strip-num" aria-hidden="true">03</span> Inspect the cipher</a></li>
+          <li><a class="exhibit-strip-item" href="#lat" data-way="lat"><span class="exhibit-strip-num" aria-hidden="true">04</span> Inspect one S-box leak</a></li>
+          <li><a class="exhibit-strip-item" href="#piling" data-way="piling"><span class="exhibit-strip-num" aria-hidden="true">05</span> Watch the bias compound</a></li>
+          <li><a class="exhibit-strip-item" href="#advanced" data-way="advanced"><span class="exhibit-strip-num" aria-hidden="true">06</span> Look at more than one relation</a></li>
+          <li><a class="exhibit-strip-item" href="#samples" data-way="samples"><span class="exhibit-strip-num" aria-hidden="true">07</span> How much traffic do you need?</a></li>
+          <li><a class="exhibit-strip-item" href="#compare" data-way="compare"><span class="exhibit-strip-num" aria-hidden="true">08</span> The pair-mate attack</a></li>
+          <li><a class="exhibit-strip-item" href="#difflin" data-way="difflin"><span class="exhibit-strip-num" aria-hidden="true">09</span> Weld the two attacks together</a></li>
+          <li><a class="exhibit-strip-item" href="#honesty" data-way="honesty"><span class="exhibit-strip-num" aria-hidden="true">10</span> Limits</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge" data-way="challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge</a></li>
+        </ol>
       </nav>
 
       <!-- ══ 1. THE COCKPIT — the whole point of the page ══════════════ -->
@@ -737,6 +745,7 @@
     <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
 
     <script type="module" src="/src/main.ts"></script>

@@ -1074,9 +1074,21 @@ $('dl-measure-cancel').addEventListener('click', () => {
   $('dl-measure-status').textContent = 'Measurement cancelled — nothing partial is reported.';
 });
 
-/* ── Wayfinder ─────────────────────────────────────────────────────── */
+/* ── Exhibit strip: underline the exhibit being read ──────────────── */
 
-const wayfinderTargets = ['attack', 'mechanism', 'advanced', 'samples', 'honesty', 'challenge'];
+const wayfinderTargets = [
+  'attack',
+  'mechanism',
+  'cipher',
+  'lat',
+  'piling',
+  'advanced',
+  'samples',
+  'compare',
+  'difflin',
+  'honesty',
+  'challenge',
+];
 if ('IntersectionObserver' in window) {
   const links = new Map(
     wayfinderTargets.map((id) => [id, document.querySelector<HTMLAnchorElement>(`.wayfinder a[data-way="${id}"]`)]),
