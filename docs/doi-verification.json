@@ -50,7 +50,7 @@
       "citation": "Mitsuru Matsui. Linear Cryptanalysis Method for DES Cipher. Advances in Cryptology – EUROCRYPT ’93, Lecture Notes in Computer Science, pp. 386–397, 1994.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48285-7_33",
       "checkedUtc": "2026-12-23",
-      "note": "The catalog row gives the title with a DOI suffix appended, no year and no authors; its venue is EUROCRYPT 1993. OpenAlex gives the title, 1994 (the proceedings year) and Mitsuru Matsui. OpenAlex has no abstract; the note rests on the title and on the lab's own known-answer tests, which cite section 4."
+      "note": "The catalog row gives the title with a DOI suffix appended, no year and no authors; its venue is EUROCRYPT 1993. OpenAlex gives the title, 1994 (the proceedings year) and Mitsuru Matsui. OpenAlex has no abstract; the note rests on the title and on the lab's own known-answer test, which reproduces the paper's success-rate table."
     },
     {
       "catalogId": "EP2016-0088",

@@ -5,7 +5,7 @@
     "doi": "10.1080/0161-110291890885",
     "catalogId": "CL18475",
     "checkedUtc": "2026-12-23",
-    "note": "A step-by-step tutorial that applies linear and differential cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab's Heys S-box, the two published approximations its tests check and the piling-up worked example come from it."
+    "note": "A detailed tutorial that applies linear and differential cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab's Heys S-box, the two published approximations its tests check and the piling-up worked example come from it."
   },
   {
     "label": "Original linear cryptanalysis paper",
@@ -13,7 +13,7 @@
     "doi": "10.1007/3-540-48285-7_33",
     "catalogId": "CL15178",
     "checkedUtc": "2026-12-23",
-    "note": "The paper that introduced linear cryptanalysis, applied to DES. Exhibit 1 and the Challenge implement its Algorithm 2, and the success rates the lab checks against Matsui's formula come from its section 4."
+    "note": "The paper that introduced linear cryptanalysis, applied to DES. Exhibit 1 and the Challenge implement its Algorithm 2, and the lab's tests reproduce its table of success rates for a given amount of data."
   },
   {
     "label": "Linear hulls against single trails",
