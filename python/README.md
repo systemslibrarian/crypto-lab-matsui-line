@@ -92,6 +92,10 @@ that such relations come from. You may also find your own relation.
   distribution function; in Python it is `statistics.NormalDist().cdf`. You rank 16 counters, so
   with few pairs you win much less often than the formula says. Measure it.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 | File | What it is |
