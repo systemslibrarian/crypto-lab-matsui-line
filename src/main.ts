@@ -358,11 +358,12 @@ function renderControls(): void {
 
 function renderKeyCard(): void {
   const output = $<HTMLOutputElement>('key-value');
-  const known = view.attack && view.phase === 'done' ? view.attack.result.trueNibble : null;
+  const finished = view.attack && view.phase === 'done' ? view.attack.result : null;
   if (view.revealKey) {
     output.textContent = `${hex(view.key.masterKey, 4)} → ${view.key.subkeys.map((k) => hex(k)).join(' ')}`;
-  } else if (known !== null) {
-    output.textContent = `nibble recovered: ${hex(known, 1)}`;
+  } else if (finished) {
+    const nibble = hex(finished.trueNibble, 1);
+    output.textContent = finished.recovered ? `nibble recovered: ${nibble}` : `nibble not recovered, it was ${nibble}`;
   } else {
     output.textContent = '4 hidden bits';
   }

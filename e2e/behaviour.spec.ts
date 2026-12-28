@@ -226,6 +226,14 @@ test('a four-round failure is explained by the relation that was used, in each m
   await expect(verdict).not.toContainText('None of the');
   await expect(screening).toContainText('This relation was used without a search for a better one');
   await expect(screening).not.toContainText('No candidate passed');
+
+  // The masks filled in under "My own masks" are the relation the search picks,
+  // so a failure with them must not be blamed on a relation that is not the best.
+  await page.goto('.?sbox=heys&rounds=3&half=high&n=256&approx=custom&k=4985&seed=5');
+  await run(page);
+  await expect(verdict).toContainText('NOT RECOVERED');
+  await expect(verdict).toContainText('This is the result for the masks you chose. It says nothing about other relations.');
+  await expect(page.locator('#key-value')).toHaveText(/^nibble not recovered, it was 0x[0-9A-F]$/);
 });
 
 test('a tie on a sample is not called structural, and the full codebook breaks it', async ({ page }) => {

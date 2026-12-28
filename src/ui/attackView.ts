@@ -34,7 +34,7 @@ function whyThisRelationFailed(ctx: VerdictContext): string {
       ? ` You chose a relation with zero bias. For the right key it holds for exactly half of all plaintexts, so its
           counter carries no signal and a wrong candidate can lead. This says nothing about other relations. Press
           <em>Reset</em> or choose “Verified” to test a relation the search picked.`
-      : ' This is the result for the masks you chose, not for the best relation the search can find.';
+      : ' This is the result for the masks you chose. It says nothing about other relations.';
   }
   if (ctx.usable !== false) return '';
   if (ctx.mode === 'ranked') {
