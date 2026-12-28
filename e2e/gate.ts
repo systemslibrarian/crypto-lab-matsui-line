@@ -754,7 +754,7 @@ async function openAllDisclosures(page: Page, expectSome = true): Promise<void> 
  *    disclosures forced open and every `[hidden]` element stripped.
  *
  *  - EVERY VERDICT THE PAGE CAN REACH. `renderVerdict` has three outcomes —
- *    `is-broken` (recovered), `is-partial` (a structural tie at the top) and
+ *    `is-broken` (recovered), `is-partial` (a tie at the top) and
  *    `is-held` (not recovered) — plus `is-armed`, `is-stale` and the rejected
  *    state, each with its own ink and its own icon. The drive reaches every one
  *    of them and records which landed, because they are the states where a

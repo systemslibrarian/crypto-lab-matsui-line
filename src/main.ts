@@ -494,6 +494,8 @@ function renderCockpit(): void {
       wholeCodebook: view.attack.wholeCodebook,
       usable: approximation.selected ? approximation.selected.usable : null,
       ceiling: approximation.selected ? approximation.selected.screen.ceiling : null,
+      mode: experiment.approxMode,
+      screened: approximation.selected?.screened ?? 0,
     });
     renderCounters(ranking, view.attack.result, { reveal: true, order: 'ranked' });
   } else if (view.phase === 'stale') {
@@ -511,7 +513,7 @@ function renderCockpit(): void {
   }
 
   const screening = $('attack-screen');
-  if (approximation.selected) renderScreening(screening, approximation.selected, experiment.half);
+  if (approximation.selected) renderScreening(screening, approximation.selected, experiment.half, experiment.approxMode);
   else
     screening.innerHTML =
       '<p>Screening applies to the approximations the search proposes. These masks are yours, so there is nothing to report — run the attack and read the ranking directly.</p>';

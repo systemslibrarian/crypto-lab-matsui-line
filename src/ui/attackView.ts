@@ -17,6 +17,35 @@ export interface VerdictContext {
   readonly usable: boolean | null;
   /** Fraction of screened keys this approximation named outright, if screened. */
   readonly ceiling: number | null;
+  /** Where the relation came from: the screened search, the top of the ranking, or the student's own masks. */
+  readonly mode: 'auto' | 'ranked' | 'custom';
+  /** How many ranked relations were screened to get this one (0 for custom masks). */
+  readonly screened: number;
+}
+
+/**
+ * Why this relation failed, said about the relation that was actually tested.
+ * Custom masks say nothing about the search, and the automatic choice is the
+ * one that screened best, not the trail with the largest bias.
+ */
+function whyThisRelationFailed(ctx: VerdictContext): string {
+  if (ctx.mode === 'custom') {
+    return ctx.trail === null
+      ? ` You chose a relation with zero bias. For the right key it holds for exactly half of all plaintexts, so its
+          counter carries no signal and a wrong candidate can lead. This says nothing about other relations. Press
+          <em>Reset</em> or choose “Verified” to test a relation the search picked.`
+      : ' This is the result for the masks you chose, not for the best relation the search can find.';
+  }
+  if (ctx.usable !== false) return '';
+  if (ctx.mode === 'ranked') {
+    return ` This is the strongest trail by predicted bias, used without comparing it with other relations. A large
+      predicted bias does not guarantee that the right key stands out.`;
+  }
+  return `${
+    ctx.cipherRounds === 4 ? ' Four rounds is where this toy stops falling reliably to one linear relation.' : ''
+  } None of the ${ctx.screened} relations screened names this nibble for every test key. The one used here did best, and
+    its trail bias is only ${magnitudeOf(ctx.trail)}. This cipher has only 256 plaintexts, so wrong guesses can drift
+    that far from one half too.`;
 }
 
 /**
@@ -49,15 +78,26 @@ export function renderVerdict(el: HTMLElement, result: AttackResult, ctx: Verdic
              named the right candidate only ${percent(ctx.ceiling, 0)} of the time — this key was one of the ones it
              works on. Press <em>New key</em> and run it again; it will not always land.`
           : ''
+      }${
+        ctx.trail === null
+          ? ` <strong>This was luck.</strong> The relation has zero bias, so it carries no signal about the key. Run it
+             again with a new key.`
+          : ''
       }`;
   } else if (result.tiedAtTop) {
     cls = 'is-partial';
     icon = '≈';
     headline = `PARTIAL — ${result.winners.length} candidates tied at the top`;
     body = `The correct value is among them, so the search space fell from 16 to ${result.winners.length}
-      (${result.bitsRecovered} of 4 bits), but this approximation cannot separate the survivors. More data will not help:
-      the tie is structural, not statistical. That is a real outcome of linear cryptanalysis, and pretending otherwise
-      would be the lie.`;
+      (${result.bitsRecovered.toFixed(1)} of 4 bits). ${
+        ctx.wholeCodebook
+          ? `All 256 plaintexts are already counted, so this tie is structural: for this key, no extra data can separate
+             these candidates with this relation.`
+          : ctx.trail === null
+            ? 'The relation has zero bias, so the real key is in this tie by chance.'
+            : `With a sample this size, equal counts can happen by chance. Collect more pairs and run it again. Only a tie
+               that remains on the full codebook is structural.`
+      }`;
   } else {
     cls = 'is-held';
     icon = '✓';
@@ -72,19 +112,10 @@ export function renderVerdict(el: HTMLElement, result: AttackResult, ctx: Verdic
         ctx.wholeCodebook
           ? `And there is no more data to collect: every one of the 256 possible plaintexts is already in the count, so
              this is the ceiling for this approximation, not a run of bad luck.`
-          : 'More traffic may still fix this one — the counters are noisy, not tied.'
-      }${
-        ctx.cipherRounds === 4
-          ? ` Four rounds is where this toy stops falling to a single linear approximation: the best trail the search
-             can find over three rounds is biased by only ${magnitudeOf(ctx.trail)}, which on a 256-plaintext codebook
-             is the same order as the noise a wrong guess makes on its own.`
-          : ''
-      }${
-        ctx.usable === false
-          ? ` Screening agrees: no approximation in the ranking separates the ${ctx.half} nibble cleanly, so this is a
-             property of the cipher rather than a bad roll.`
-          : ''
-      }`;
+          : ctx.trail === null
+            ? 'More traffic cannot fix this one: the relation itself carries no signal.'
+            : 'More traffic may still fix this one — the counters are noisy, not tied.'
+      }${whyThisRelationFailed(ctx)}`;
   }
 
   el.className = `verdict ${cls}`;
@@ -136,8 +167,18 @@ export function renderRanking(table: HTMLTableElement, result: AttackResult): vo
  * hypothesis visible as an assumption that was checked, rather than an
  * assumption that was made.
  */
-export function renderScreening(el: HTMLElement, selected: SelectedApproximation, half: NibbleHalf): void {
+export function renderScreening(
+  el: HTMLElement,
+  selected: SelectedApproximation,
+  half: NibbleHalf,
+  mode: VerdictContext['mode'],
+): void {
   const { screen, trail } = selected;
+  const notUsable =
+    mode === 'ranked'
+      ? 'This relation was used without a search for a better one, and it did not pass.'
+      : `<strong>No candidate passed.</strong> None of the ${selected.screened} relations screened names the ${half}
+             nibble for every test key, so the attack above uses the one that did best.`;
   el.innerHTML = `
     <p>
       Matsui's search ranks approximations by the bias the piling-up lemma predicts. That ranking is a shopping list,
@@ -155,9 +196,7 @@ export function renderScreening(el: HTMLElement, selected: SelectedApproximation
       selected.usable
         ? `<p>${selected.screened === 1 ? 'The top-ranked candidate passed on the first try.' : `The ${selected.screened - 1} stronger-looking ${plural(selected.screened - 1, 'candidate')} above it failed screening — same predicted bias, no ability to name the key.`}</p>`
         : `<p>
-             <strong>No candidate passed.</strong> Every approximation screened leaves the correct value tied with an
-             impostor, so the ${half} nibble of this cipher's final subkey cannot be pinned down this way — the attack
-             shown above is the best of a bad list. This is not a bug in the demo: it is a property of an 8-bit block,
+             ${notUsable} This is not a bug in the demo: it is a property of an 8-bit block,
              where a wrong key guess has only 256 plaintexts to look wrong on. Switch the S-box or the target nibble and
              the picture changes.
            </p>`

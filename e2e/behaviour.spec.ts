@@ -191,6 +191,56 @@ test('a hopeless approximation is rejected or visibly finds nothing', async ({ p
   await expect(page.locator('#approx-readout')).toContainText('predicted bias 0');
   await expect(page.locator('#run-status')).toContainText('Counted', { timeout: 20_000 });
   await expect(page.locator('#attack-verdict')).not.toContainText('KEY RECOVERED');
+
+  // On sampled traffic, the way a student reaches it from the default page: the
+  // relation has zero bias, so collecting more pairs must not be the advice.
+  await page.goto('.?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=14996&seed=7');
+  await page.locator('#preset-bad').click();
+  await expect(page.locator('#run-status')).toContainText('Counted', { timeout: 20_000 });
+  await expect(page.locator('#attack-verdict')).toContainText('NOT RECOVERED');
+  await expect(page.locator('#attack-verdict')).toContainText('More traffic cannot fix this one');
+  await expect(page.locator('#attack-verdict')).not.toContainText('More traffic may still fix');
+
+  // At four rounds the failure belongs to the student's masks, not to the search.
+  await page.goto(`.${FAILING}`);
+  await page.locator('#preset-bad').click();
+  await expect(page.locator('#approx-readout')).toContainText('predicted bias 0');
+  await expect(page.locator('#run-status')).toContainText('Counted', { timeout: 20_000 });
+  await expect(page.locator('#attack-verdict')).toContainText('zero bias');
+  await expect(page.locator('#attack-verdict')).not.toContainText('best trail');
+});
+
+test('a four-round failure is explained by the relation that was used, in each mode', async ({ page }) => {
+  await page.goto(`.${FAILING}`);
+  await run(page);
+  const verdict = page.locator('#attack-verdict');
+  const screening = page.locator('#attack-screen');
+  await expect(verdict).toContainText('NOT RECOVERED');
+  await expect(verdict).toContainText('None of the 24 relations screened names this nibble for every test key');
+  await expect(verdict).not.toContainText('the best trail the search can find');
+  await expect(screening).toContainText('so the attack above uses the one that did best');
+  await expect(screening).not.toContainText('tied with an impostor');
+
+  await page.goto(`.${FAILING.replace('approx=auto', 'approx=ranked')}`);
+  await run(page);
+  await expect(verdict).not.toContainText('None of the');
+  await expect(screening).toContainText('This relation was used without a search for a better one');
+  await expect(screening).not.toContainText('No candidate passed');
+});
+
+test('a tie on a sample is not called structural, and the full codebook breaks it', async ({ page }) => {
+  // k = 16 with seed 7 ties at the top on 1,024 random pairs. The same key on
+  // the whole codebook is named alone, so "more data will not help" was false.
+  const TIED = '?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=16&seed=7';
+  await page.goto(`.${TIED}`);
+  await run(page);
+  await expect(page.locator('#attack-verdict')).toContainText('PARTIAL');
+  await expect(page.locator('#attack-verdict')).toContainText('Collect more pairs and run it again');
+  await expect(page.locator('#attack-verdict')).not.toContainText('More data will not help');
+
+  await page.goto(`.${TIED.replace('n=1024', 'n=codebook')}`);
+  await run(page);
+  await expect(page.locator('#attack-verdict')).toContainText('KEY RECOVERED');
 });
 
 /* ── Exhibit 9: the differential–linear composition ──────────────────────── */
