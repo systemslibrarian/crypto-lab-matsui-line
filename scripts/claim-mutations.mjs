@@ -163,7 +163,7 @@ for (const [name, file, before, after, owner] of cases) {
     if (mutant === baseline) throw new Error(`${name}: production artifact did not move`);
 
     const result = run(owner);
-    const output = result.stdout + result.stderr;
+    const output = (result.stdout + result.stderr).replace(/\x1b\[[0-9;]*m/g, '');
     const logName = name.replaceAll(/[^A-Za-z0-9.-]+/g, '-').replace(/^-|-$/g, '');
     writeFileSync(`mutation-logs/${logName}.log`, `${output.trimEnd()}\n`);
     if (result.status === 0 || !/AssertionError|expected|FAIL|failed/i.test(output)) {
